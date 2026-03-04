@@ -1,0 +1,22 @@
+/* Card, form, error are in src/theme.scss */
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  width: 100%;
+}
+
+.auth-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+
+  .card {
+    max-width: 480px;
+    width: 100%;
+  }
+}

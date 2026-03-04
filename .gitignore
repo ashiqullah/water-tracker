@@ -1,0 +1,19 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Logs
+npm-debug.log*
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+
+# Environment
+.env

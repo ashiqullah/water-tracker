@@ -1,0 +1,25 @@
+/* Table, row, buttons, error are in src/theme.scss */
+
+.intake-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+
+  label {
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  input {
+    min-width: 120px;
+  }
+
+  .add-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+}

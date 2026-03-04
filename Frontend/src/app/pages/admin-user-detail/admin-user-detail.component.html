@@ -1,0 +1,35 @@
+<button type="button" class="back-link" (click)="back()">← Back to users</button>
+
+<p class="error" *ngIf="error">{{ error }}</p>
+<p *ngIf="loading">Loading...</p>
+
+<div class="detail-card" *ngIf="!loading && user">
+  <h2>User details</h2>
+
+  <dl class="detail-list">
+    <dt>Name</dt>
+    <dd>{{ user.fullName }}</dd>
+
+    <dt>Email</dt>
+    <dd>{{ user.email }}</dd>
+
+    <dt>Email confirmed</dt>
+    <dd>{{ user.emailConfirmed ? 'Yes' : 'No' }}</dd>
+
+    <dt>Active</dt>
+    <dd>
+      <span [class.badge-on]="user.isActive" [class.badge-off]="!user.isActive">
+        {{ user.isActive ? 'Yes' : 'No' }}
+      </span>
+    </dd>
+
+    <dt>Roles</dt>
+    <dd>{{ user.roles?.length ? user.roles.join(', ') : '—' }}</dd>
+
+    <dt>Total entries</dt>
+    <dd>{{ user.totalEntries }}</dd>
+
+    <dt>Total water (ml)</dt>
+    <dd>{{ user.totalMl }} ml</dd>
+  </dl>
+</div>

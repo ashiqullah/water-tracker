@@ -1,0 +1,20 @@
+<div class="auth-center">
+  <h2>Register</h2>
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <label>Full Name</label>
+    <input type="text" formControlName="fullName" />
+
+    <label>Email</label>
+    <input type="email" formControlName="email" />
+
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+
+    <button type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Creating...' : 'Register' }}
+    </button>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p>Already have an account? <a routerLink="/login">Login</a></p>
+  </form>
+</div>

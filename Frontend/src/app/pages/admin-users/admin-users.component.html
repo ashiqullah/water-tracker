@@ -1,0 +1,44 @@
+<h2>Admin - Users</h2>
+
+<form class="row" [formGroup]="form" (ngSubmit)="load()">
+  <input placeholder="Search name/email..." formControlName="search" />
+  <button type="submit">Search</button>
+  <button type="button" (click)="form.patchValue({search: ''}); load();">Clear</button>
+</form>
+
+<p class="error" *ngIf="error">{{ error }}</p>
+<p *ngIf="loading">Loading...</p>
+
+<table class="table" *ngIf="!loading && users.length">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Active</th>
+      <th>Email Confirmed</th>
+      <th class="actions">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{ u.fullName }}</td>
+      <td>{{ u.email }}</td>
+      <td>
+        <span [class.badge-on]="u.isActive" [class.badge-off]="!u.isActive">
+          {{ u.isActive ? 'Yes' : 'No' }}
+        </span>
+      </td>
+      <td>{{ u.emailConfirmed ? 'Yes' : 'No' }}</td>
+      <td class="actions">
+        <button type="button" (click)="viewUser(u)">View</button>
+        <button type="button" (click)="toggleActive(u)">
+          {{ u.isActive ? 'Disable' : 'Enable' }}
+        </button>
+        <button type="button" class="danger" (click)="deleteUser(u)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && !users.length">No users found.</p>

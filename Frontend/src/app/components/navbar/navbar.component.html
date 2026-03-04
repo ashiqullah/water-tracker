@@ -1,0 +1,15 @@
+<nav class="nav">
+  <a routerLink="/water-intake">Water Intake</a>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="!auth.isLoggedIn; else loggedInTpl">
+    <a routerLink="/login">Login</a>
+    <a routerLink="/register">Register</a>
+  </ng-container>
+
+  <ng-template #loggedInTpl>
+    <button type="button" (click)="logout()">Logout</button>
+    <a routerLink="/admin/users" *ngIf="auth.isAdmin">Admin</a>
+  </ng-template>
+</nav>
